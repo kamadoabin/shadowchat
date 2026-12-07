@@ -1458,3 +1458,392 @@ footer {
     font-size: 19px;
   }
 }
+
+/* Settings main page */
+
+.settings-content {
+  max-width: 1050px;
+  padding-top: 35px;
+}
+
+.settings-heading {
+  margin-bottom: 25px;
+}
+
+.settings-heading > small {
+  color: #a98aff;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  direction: ltr;
+  display: block;
+}
+
+.settings-heading h1 {
+  font-size: 26px;
+  margin: 10px 0 5px;
+}
+
+.settings-heading p {
+  color: #9290a6;
+  font-size: 11px;
+  margin: 0;
+}
+
+.back-settings {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  color: #b49aff;
+  font-size: 11px;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.settings-profile-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: right;
+  padding: 20px;
+  border-radius: 17px;
+  border: 1px solid rgba(164,132,255,.2);
+  background: linear-gradient(110deg,#211a36,#171522);
+  margin-bottom: 13px;
+  transition: .2s;
+}
+
+.settings-profile-card:hover,
+.accounts-entry:hover,
+.settings-item:hover {
+  border-color: rgba(164,132,255,.45);
+  background-color: #211b32;
+}
+
+.settings-profile-card > .avatar {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  border-radius: 20px;
+  font-size: 24px;
+}
+
+.settings-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-profile-info b,
+.settings-profile-info small,
+.settings-profile-info span {
+  display: block;
+}
+
+.settings-profile-info b {
+  font-size: 15px;
+}
+
+.settings-profile-info small {
+  color: #b49aff;
+  font-size: 10px;
+  direction: ltr;
+  text-align: right;
+  margin-top: 5px;
+}
+
+.settings-profile-info span {
+  color: #69d9a5;
+  font-size: 9px;
+  margin-top: 7px;
+}
+
+.settings-profile-card > svg {
+  color: #9288a9;
+  width: 19px;
+}
+
+.accounts-entry {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  text-align: right;
+  transition: .2s;
+}
+
+.accounts-entry > div:nth-child(2) {
+  flex: 1;
+}
+
+.accounts-entry b,
+.accounts-entry small {
+  display: block;
+}
+
+.accounts-entry b {
+  font-size: 12px;
+}
+
+.accounts-entry small {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+.accounts-entry > svg {
+  color: var(--muted);
+  width: 18px;
+}
+
+.settings-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 12px;
+  background: rgba(151,113,255,.12);
+  color: #b49aff;
+  display: grid;
+  place-items: center;
+}
+
+.settings-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.settings-section-title {
+  margin: 30px 2px 13px;
+}
+
+.settings-section-title b,
+.settings-section-title small {
+  display: block;
+}
+
+.settings-section-title b {
+  font-size: 13px;
+}
+
+.settings-section-title small {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+.settings-list {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.settings-item {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  text-align: right;
+  transition: .2s;
+}
+
+.settings-item:last-child {
+  border-bottom: 0;
+}
+
+.settings-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-item-text b,
+.settings-item-text small {
+  display: block;
+}
+
+.settings-item-text b {
+  font-size: 11px;
+}
+
+.settings-item-text small {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+.settings-arrow {
+  width: 17px;
+  color: #77738b;
+}
+
+.accounts-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  margin-bottom: 15px;
+}
+
+.accounts-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.accounts-card-head b {
+  font-size: 12px;
+}
+
+.accounts-card-head span {
+  color: #69d9a5;
+  font-size: 9px;
+  background: rgba(99,220,164,.09);
+  padding: 6px 11px;
+  border-radius: 20px;
+}
+
+.account-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.account-user > div:nth-child(2) {
+  flex: 1;
+}
+
+.account-user b,
+.account-user small {
+  display: block;
+}
+
+.account-user b {
+  font-size: 13px;
+}
+
+.account-user small {
+  color: #b49aff;
+  font-size: 10px;
+  margin-top: 5px;
+  direction: ltr;
+  text-align: right;
+}
+
+.account-check {
+  color: #69d9a5;
+  width: 21px;
+}
+
+.account-details {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.account-details div span,
+.account-details div b {
+  display: block;
+  font-size: 10px;
+}
+
+.account-details div span {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.account-details div b {
+  color: #eeeaff;
+}
+
+.accounts-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(164,132,255,.15);
+  background: rgba(151,113,255,.07);
+  border-radius: 14px;
+}
+
+.accounts-note > svg {
+  width: 23px;
+  min-width: 23px;
+  color: #b49aff;
+}
+
+.accounts-note b {
+  font-size: 11px;
+}
+
+.accounts-note p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 2;
+  margin: 7px 0 0;
+}
+
+.account-edit {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 13px;
+}
+
+/* Settings mobile */
+
+@media (max-width: 720px) {
+  .settings-content {
+    padding: 23px 14px;
+  }
+
+  .settings-heading h1 {
+    font-size: 23px;
+  }
+
+  .settings-profile-card {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .settings-profile-card > .avatar {
+    width: 57px;
+    height: 57px;
+    min-width: 57px;
+    border-radius: 17px;
+  }
+
+  .settings-item {
+    min-height: 70px;
+    padding: 10px 12px;
+    gap: 11px;
+  }
+
+  .settings-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .settings-item-text b {
+    font-size: 10px;
+  }
+
+  .settings-item-text small {
+    font-size: 8px;
+  }
+}
