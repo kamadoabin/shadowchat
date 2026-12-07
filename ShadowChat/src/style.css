@@ -1,45 +1,255 @@
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#2b1946,transparent 42%),#0d0a16;color:#f5f1ff;font-family:Vazirmatn,Tahoma,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.shell{display:flex;direction:rtl;min-height:100vh}.sidebar{width:250px;flex-shrink:0;background:#100d1b;border-left:1px solid #292236;padding:25px 17px;display:flex;flex-direction:column;min-height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 7px 28px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#a875ff,#6334bd);display:grid;place-items:center;font-size:23px;font-weight:800;box-shadow:0 7px 25px #8b50ed55}.brand b,.mobilebrand b{font-size:15px;letter-spacing:1.5px;direction:ltr;display:block}.brand b span,.mobilebrand span{color:#ae8aff}.brand small{display:block;color:#777087;font-size:10px;margin-top:3px}.profile{display:flex;align-items:center;gap:10px;background:#1a1527;border:1px solid #30263f;border-radius:13px;padding:10px;margin-bottom:25px}.profile div:nth-child(2){flex:1}.profile b,.profile small{display:block}.profile b{font-size:12px}.profile small{font-size:10px;color:#82798f}.avatar{width:38px;height:38px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-weight:700;background:linear-gradient(145deg,#9b72e9,#50318e)}.avatar.rose{background:linear-gradient(145deg,#e77cae,#813b6d)}.avatar.blue{background:linear-gradient(145deg,#72a9e8,#3c528f)}.avatar.gold{background:linear-gradient(145deg,#e7bd72,#88612e)}.sidebar label{font-size:10px;color:#686078;padding:0 10px 9px;margin-top:8px}.nav{height:42px;width:100%;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:10px;background:transparent;color:#9b93aa;text-align:right;font-size:12px}.nav.active{background:linear-gradient(90deg,#31204b,#261a3a);color:#c7aaff;box-shadow:inset -2px 0 #a879ff}.nav i{margin-right:auto;width:6px;height:6px;border-radius:50%;background:#c08cff}.help{margin-top:auto;padding:14px;background:linear-gradient(145deg,#211832,#171222);border:1px solid #35274b;border-radius:13px;color:#c5a5ff}.help b{display:block;color:#fff;font-size:11px;margin-top:8px}.help p{font-size:10px;color:#91889f;line-height:1.8}.help button{background:none;color:#c6a9ff;font-size:10px}.sidefoot{display:flex;align-items:center;gap:8px;color:#777087;font-size:10px;padding:16px 8px 0;background:transparent;width:100%;text-align:right}.sidefoot span{margin-right:auto}main{flex:1;min-width:0}header{height:78px;border-bottom:1px solid #211b2d;display:flex;align-items:center;justify-content:space-between;padding:0 38px}.crumb{font-size:11px;color:#827b90}.crumb b{color:#eee}.tools{display:flex;align-items:center;gap:12px}.tools button{width:36px;height:36px;border-radius:11px;background:#171321;border:1px solid #2a2435;color:#aaa1b7;display:grid;place-items:center}.tools svg{width:18px}.tools .avatar{width:34px}.mobilebrand,.mobile-nav{display:none}.content{max-width:1450px;margin:auto;padding:30px 38px}.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.welcome small{font-size:10px;color:#b38af6}.welcome h1{font-size:25px;margin:7px 0 4px}.welcome em{color:#b88cff}.welcome p{margin:0;color:#888095;font-size:11px}.primary{display:flex;align-items:center;gap:8px;background:linear-gradient(110deg,#9563e6,#7043bc);padding:11px 16px;border-radius:10px;font-size:11px;font-weight:600}.hero{height:257px;border-radius:18px;border:1px solid #47315f;position:relative;overflow:hidden;background:linear-gradient(105deg,#201531,#2c1b48 52%,#171226);padding:27px 32px;margin-bottom:18px}.hero-copy{position:relative;z-index:2;max-width:430px}.hero-copy small{color:#d4baff;background:#ffffff12;border:1px solid #ffffff1a;border-radius:30px;padding:5px 10px;font-size:9px}.hero h2{font-size:26px;line-height:1.55;margin:13px 0 4px}.hero p{font-size:10px;color:#b1a3c4}.hero-copy button{display:flex;align-items:center;background:#eee6ff;color:#3b255c;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:700}.planet{position:absolute;left:15%;top:50%;transform:translateY(-50%) rotate(-12deg);width:170px;height:170px;border-radius:48px;display:grid;place-items:center;font-size:90px;font-weight:800;color:#e9dfff;background:linear-gradient(145deg,#9b70e5,#4c2b85);box-shadow:0 0 90px #a46bf966}.caption{position:absolute;bottom:15px;left:19px;color:#9a83b7;font-size:8px;letter-spacing:2px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stats article{background:#15111f;border:1px solid #292235;border-radius:13px;padding:13px;display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:9px}.stats svg{grid-row:span 2;width:35px;height:35px;padding:8px;border-radius:10px;background:#382553;color:#c3a0ff}.stats article:nth-child(2) svg{background:#45243b;color:#f19bc6}.stats article:nth-child(3) svg{background:#202d49;color:#8eb8ff}.stats article:nth-child(4) svg{background:#403322;color:#e9c27c}.stats small{font-size:9px;color:#8e869b}.stats b{font-size:17px}.stats span{grid-column:2;color:#686174;font-size:8px}.stats .green{color:#80d6ad;font-size:14px}.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.panel{background:#15111f;border:1px solid #292235;border-radius:14px;padding:17px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panelhead b,.panelhead small{display:block}.panelhead b{font-size:13px}.panelhead small{font-size:9px;color:#777087}.panelhead button{background:none;color:#b995f5;font-size:9px}.chatrow{width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px;background:transparent;text-align:right;border-bottom:1px solid #262031}.chatrow:last-child{border:0}.chatrow>div:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.chatrow b{font-size:10px}.chatrow small{font-size:9px;color:#81798e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chatrow time{font-size:8px;color:#7e758b}.chatrow>i{font-style:normal;background:#8758d0;border-radius:20px;min-width:17px;height:17px;display:grid;place-items:center;font-size:8px}.shortcuts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.shortcuts button{background:#1b1627;border:1px solid #2d243b;border-radius:10px;padding:12px;text-align:right;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:3px 8px}.shortcuts svg{grid-row:span 2;color:#c19aff}.shortcuts b{font-size:10px}.shortcuts small{font-size:8px;color:#82798f}footer{text-align:center;color:#6e667b;font-size:9px;padding:17px}.chatpage{height:calc(100vh - 78px);padding:20px 28px;display:grid;grid-template-columns:310px 1fr;gap:14px}.chatlist,.window{background:#15111f;border:1px solid #2b2436;border-radius:15px;min-height:0;padding:16px}.chatlist h2{font-size:17px;margin:0}.chatlist p{font-size:9px;color:#82798f;margin:3px 0}.searchbox{height:36px;background:#1d1828;border:1px solid #30283c;border-radius:9px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#766d83;font-size:9px;margin:16px 0 8px}.chatrow.picked{background:#211a30;border-radius:9px;padding-right:6px;padding-left:6px}.window{display:flex;flex-direction:column;overflow:hidden}.windowhead{height:48px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #2a2335}.windowhead b{font-size:11px;flex:1}.windowhead span{font-size:9px;color:#8d849a}.empty{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#c29aff}.empty b{font-size:14px;color:#fff;margin-top:14px}.empty p{font-size:10px;color:#81798d}.empty small{font-size:8px;letter-spacing:2px;color:#5e536d}.compose{display:flex;align-items:center;gap:10px;padding:10px;background:#1b1627;border:1px solid #30273e;border-radius:12px}.compose svg{width:17px;color:#9388a5}.compose input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:10px}.compose button{background:#8b5bd3;padding:9px;border-radius:9px}.compose button svg{color:white}.placeholder{min-height:70vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}.placeholder>div{width:70px;height:70px;border-radius:23px;background:#302044;color:#c4a0ff;display:grid;place-items:center}.placeholder small{color:#b38af6;margin-top:18px}.placeholder h1{font-size:27px;margin:8px}.placeholder p{font-size:11px;color:#8e859b;margin:0 0 20px}
-@media(max-width:1000px){.content{padding:24px}.planet{left:5%}.columns{grid-template-columns:1fr}.sidebar{width:220px}}@media(max-width:760px){.sidebar{display:none}header{height:62px;padding:0 15px}.mobilebrand{display:flex;align-items:center;gap:8px}.mobilebrand .logo{width:31px;height:31px;font-size:18px}.mobilebrand b{font-size:12px}.crumb{display:none}.tools{gap:7px}.tools button:first-child{display:none}.content{padding:20px 14px 90px}.welcome{align-items:flex-start;gap:8px}.welcome h1{font-size:19px}.welcome p{font-size:9px}.welcome .primary{font-size:0;padding:10px}.welcome .primary svg{width:19px}.hero{height:240px;padding:20px 16px}.hero-copy{max-width:76%}.hero h2{font-size:21px}.hero p{font-size:9px;line-height:1.8}.planet{left:-90px;opacity:.5;width:150px;height:150px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stats article{padding:10px}.stats span{display:none}.columns{grid-template-columns:1fr}.shortcuts{grid-template-columns:repeat(2,1fr)}.mobile-nav{position:fixed;z-index:10;bottom:0;right:0;left:0;height:67px;background:#120e1d;border-top:1px solid #30263e;display:flex;justify-content:space-around;align-items:center;padding:5px 2px}.mobile-nav button{background:transparent;color:#797186;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;min-width:0;flex:1}.mobile-nav button.on{color:#c19bff}.chatpage{height:calc(100vh - 129px);padding:12px;grid-template-columns:1fr}.chatlist{display:none}.window{min-height:0}.placeholder{min-height:65vh}}
+import React, { useEffect, useState } from 'react';
+import {
+  House, MessageCircle, Clapperboard, Sparkles, Radio, BookOpen,
+  Search, Bell, Plus, ChevronLeft, MoreHorizontal, Users, ShieldCheck,
+  ArrowUpLeft, CircleHelp, Settings, Compass, Send, Paperclip, Smile,
+  Camera, UserRound, Save, X, ImagePlus
+} from 'lucide-react';
 
-/* Profile editor */
-.profile-open{width:100%;text-align:right;color:inherit;cursor:pointer}
-.profile-open:hover{border-color:#70509a;background:#211a30}
-.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.header-avatar{padding:0!important;background:transparent!important;border:0!important}
-.header-avatar .avatar{width:34px;height:34px}
-.profile-content{padding-bottom:50px}
-.profile-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:16px;align-items:start}
-.profile-editor,.profile-preview{padding:20px}
-.profile-editor>.panelhead,.profile-preview>.panelhead{margin-bottom:20px}
-.profile-editor>.panelhead>svg,.profile-preview>.panelhead>svg{color:#bd9aff}
-.avatar-editor{display:flex;align-items:center;gap:15px;padding:15px;background:#1b1627;border:1px solid #30263d;border-radius:13px;margin-bottom:20px}
-.avatar-editor>.avatar{width:68px;height:68px;border-radius:20px;font-size:25px}
-.avatar-editor>div:nth-child(2){display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.avatar-editor b{font-size:12px}
-.avatar-editor small,.field-hint{font-size:9px;color:#8c829b}
-.upload-button{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;margin-top:3px;border-radius:8px;background:#382550;color:#d4bdff;font-size:10px;cursor:pointer}
-.upload-button input{display:none}
-.field-label{display:block;font-size:11px;color:#cfc5dd;margin:15px 0 7px}
-.profile-input,.username-input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #342a43;border-radius:9px;background:#1a1525;color:#f5f1ff;outline:none;font-size:11px}
-.profile-input:focus,.username-input:focus-within{border-color:#956bd0;box-shadow:0 0 0 3px #956bd022}
-.username-input{display:flex;align-items:center;gap:8px}
-.username-input span{color:#b995f5}
-.username-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font:inherit}
-.profile-bio{min-height:100px;resize:vertical;line-height:1.9}
-.field-hint{display:block;margin-top:5px}
-.profile-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-.cancel-button{padding:10px 14px;border:1px solid #3a3048;border-radius:9px;background:#211a2d;color:#c3b8d2;font-size:10px}
-.saved-note{font-size:10px;color:#83d8ae}
-.profile-preview{text-align:center;position:sticky;top:18px}
-.profile-preview .panelhead{text-align:right}
-.preview-avatar{display:flex;justify-content:center;margin:20px 0 10px}
-.preview-avatar .avatar{width:94px;height:94px;border-radius:28px;font-size:34px;border:3px solid #493363;box-shadow:0 8px 30px #0005}
-.profile-preview h2{font-size:18px;margin:8px 0 3px}
-.preview-username{font-size:11px;color:#b995f5;direction:ltr}
-.profile-preview>p{font-size:10px;color:#a49aae;line-height:2;margin:16px 0}
-.status-chip{display:inline-flex;align-items:center;gap:7px;background:#1d2b27;color:#9be0bc;border:1px solid #29483a;border-radius:30px;padding:6px 12px;font-size:9px}
-.status-chip i{width:6px;height:6px;border-radius:50%;background:#76d6a5}
-.preview-foot{border-top:1px solid #30263d;margin-top:24px;padding-top:13px;color:#655a73;font-size:8px;letter-spacing:2px}
-@media(max-width:900px){.profile-layout{grid-template-columns:1fr}.profile-preview{position:static}.profile-preview{max-width:none}}
-@media(max-width:760px){.profile-content{padding-bottom:95px}.profile-editor,.profile-preview{padding:14px}.profile-actions{align-items:stretch}.profile-actions .primary,.profile-actions .cancel-button{justify-content:center}.profile-actions .saved-note{width:100%}.mobile-nav button:last-child{display:flex}}
+const tabs = [
+  ['home', 'خانه', House],
+  ['chat', 'چت', MessageCircle],
+  ['media', 'فیلم و سریال', Clapperboard],
+  ['ai', 'Abin AI', Sparkles],
+  ['sub', 'ShadowSub', Radio],
+  ['book', 'کتاب من', BookOpen]
+];
+
+const chats = [
+  ['گروه نویسندگان سایه', 'فصل جدید رو بررسی کردید؟', '۱۲:۴۸', 'س', 'violet', 3],
+  ['ریچارد', 'بعداً درباره‌اش حرف می‌زنیم.', 'دیروز', 'ر', 'rose', 0],
+  ['نوزومی', 'همه‌چیز آماده است ✨', 'دیروز', 'ن', 'blue', 0],
+  ['کانال اخبار Shadow', 'خبرهای تازه منتشر شد.', 'سه‌شنبه', 'ش', 'gold', 0]
+];
+
+const defaultProfile = {
+  displayName: 'آبین',
+  username: 'abin_kentajuro',
+  bio: 'به دنیای Shadow خوش اومدی.',
+  status: 'در دسترس',
+  avatar: ''
+};
+
+function Avatar({ children, color = 'violet', src, className = '' }) {
+  return (
+    <div className={`avatar ${color} ${className}`}>
+      {src ? <img src={src} alt="عکس پروفایل" /> : children}
+    </div>
+  );
+}
+
+export default function App() {
+  const [active, setActive] = useState('home');
+  const [selected, setSelected] = useState(0);
+  const [message, setMessage] = useState('');
+  const [profile, setProfile] = useState(defaultProfile);
+  const [draft, setDraft] = useState(defaultProfile);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('shadowchat_profile');
+      if (stored) {
+        const parsed = { ...defaultProfile, ...JSON.parse(stored) };
+        setProfile(parsed);
+        setDraft(parsed);
+      }
+    } catch {
+      // اگر دادهٔ ذخیره‌شده قابل خواندن نباشد، از پروفایل پیش‌فرض استفاده می‌شود.
+    }
+  }, []);
+
+  const current = tabs.find(t => t[0] === active) || tabs[0];
+  const Icon = current[2];
+
+  function openProfile() {
+    setDraft(profile);
+    setSaved(false);
+    setActive('profile');
+  }
+
+  function updateDraft(key, value) {
+    setDraft(prev => ({ ...prev, [key]: value }));
+    setSaved(false);
+  }
+
+  function saveProfile(e) {
+    e.preventDefault();
+    const clean = {
+      ...draft,
+      displayName: draft.displayName.trim(),
+      username: draft.username.trim().replace(/^@/, '').replace(/\s/g, '')
+    };
+    if (!clean.displayName || !clean.username) return;
+    setProfile(clean);
+    localStorage.setItem('shadowchat_profile', JSON.stringify(clean));
+    setDraft(clean);
+    setSaved(true);
+  }
+
+  function chooseAvatar(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return;
+    if (file.size > 3 * 1024 * 1024) {
+      alert('حجم عکس باید کمتر از ۳ مگابایت باشد.');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => updateDraft('avatar', String(reader.result));
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="logo">S</div>
+          <div><b>SHADOW<span>CHAT</span></b><small>ارتباطی فراتر از پیام</small></div>
+        </div>
+
+        <button className="profile profile-open" onClick={openProfile}>
+          <Avatar src={profile.avatar}>{profile.displayName.slice(0, 1) || 'آ'}</Avatar>
+          <div><b>{profile.displayName}</b><small>@{profile.username}</small></div>
+          <MoreHorizontal size={18} />
+        </button>
+
+        <label>منوی اصلی</label>
+        {tabs.map(([id, name, I]) => (
+          <button key={id} onClick={() => setActive(id)} className={'nav ' + (active === id ? 'active' : '')}>
+            <I size={19} />{name}{id === 'chat' && <i />}
+          </button>
+        ))}
+
+        <label>بخش‌های بیشتر</label>
+        <button className="nav"><Compass size={19} />کاوش</button>
+        <button className="nav"><Users size={19} />گروه‌ها و کانال‌ها</button>
+        <button className="nav"><ShieldCheck size={19} />امنیت حساب</button>
+
+        <div className="help">
+          <CircleHelp /><b>به راهنمایی نیاز داری؟</b>
+          <p>راهنمای ShadowChat همیشه در دسترس است.</p>
+          <button>مشاهده راهنما <ChevronLeft size={15} /></button>
+        </div>
+        <button className="sidefoot" onClick={openProfile}><Settings size={15} /> تنظیمات پروفایل <span>نسخه ۱.۰</span></button>
+      </aside>
+
+      <main>
+        <header>
+          <div className="mobilebrand"><div className="logo">S</div><b>SHADOW<span>CHAT</span></b></div>
+          <div className="crumb">فضای کار　‹　<b>{active === 'profile' ? 'پروفایل من' : current[1]}</b></div>
+          <div className="tools">
+            <button><Search /></button>
+            <button className="bell"><Bell /></button>
+            <button className="header-avatar" onClick={openProfile} aria-label="پروفایل">
+              <Avatar src={profile.avatar}>{profile.displayName.slice(0, 1) || 'آ'}</Avatar>
+            </button>
+          </div>
+        </header>
+
+        {active === 'profile' ? (
+          <div className="content profile-content">
+            <section className="welcome">
+              <div><small>●　حساب شخصی تو</small><h1>تنظیم پروفایل <em>✦</em></h1><p>اطلاعاتی که دیگران در پروفایل تو می‌بینند.</p></div>
+              <button className="primary" onClick={() => setActive('home')}><X size={17} /> بستن</button>
+            </section>
+
+            <form className="profile-layout" onSubmit={saveProfile}>
+              <section className="panel profile-editor">
+                <div className="panelhead"><div><b>اطلاعات پروفایل</b><small>هر زمان خواستی می‌توانی تغییرشان بدهی</small></div><UserRound /></div>
+
+                <div className="avatar-editor">
+                  <Avatar src={draft.avatar}>{draft.displayName.slice(0, 1) || 'آ'}</Avatar>
+                  <div><b>عکس پروفایل</b><small>تصویر دلخواهت را انتخاب کن (حداکثر ۳ مگابایت)</small>
+                    <label className="upload-button"><Camera size={16} /> انتخاب عکس
+                      <input type="file" accept="image/*" onChange={chooseAvatar} />
+                    </label>
+                  </div>
+                </div>
+
+                <label className="field-label">نام نمایشی</label>
+                <input className="profile-input" value={draft.displayName} maxLength={40}
+                  onChange={e => updateDraft('displayName', e.target.value)} placeholder="مثلاً آبین" required />
+
+                <label className="field-label">نام کاربری</label>
+                <div className="username-input"><span>@</span><input value={draft.username}
+                  onChange={e => updateDraft('username', e.target.value.replace(/[^a-zA-Z0-9_.]/g, ''))}
+                  maxLength={24} placeholder="username" required /></div>
+                <small className="field-hint">فقط حروف انگلیسی، عدد، نقطه و زیرخط مجاز است.</small>
+
+                <label className="field-label">بیوگرافی</label>
+                <textarea className="profile-input profile-bio" value={draft.bio} maxLength={160}
+                  onChange={e => updateDraft('bio', e.target.value)} placeholder="کمی دربارهٔ خودت بنویس..." />
+                <small className="field-hint">{draft.bio.length}/۱۶۰ کاراکتر</small>
+
+                <label className="field-label">وضعیت</label>
+                <input className="profile-input" value={draft.status} maxLength={40}
+                  onChange={e => updateDraft('status', e.target.value)} placeholder="مثلاً در دسترس" />
+
+                <div className="profile-actions">
+                  <button className="primary" type="submit"><Save size={17} /> ذخیره تغییرات</button>
+                  <button className="cancel-button" type="button" onClick={() => setDraft(profile)}>لغو تغییرات</button>
+                  {saved && <span className="saved-note">تغییرات ذخیره شد ✓</span>}
+                </div>
+              </section>
+
+              <aside className="panel profile-preview">
+                <div className="panelhead"><div><b>پیش‌نمایش پروفایل</b><small>نمایی از اطلاعات فعلی</small></div><ImagePlus /></div>
+                <div className="preview-avatar"><Avatar src={draft.avatar}>{draft.displayName.slice(0, 1) || 'آ'}</Avatar></div>
+                <h2>{draft.displayName || 'نام نمایشی'}</h2>
+                <div className="preview-username">@{draft.username || 'username'}</div>
+                <p>{draft.bio || 'هنوز بیوگرافی‌ای نوشته نشده است.'}</p>
+                <div className="status-chip"><i />{draft.status || 'بدون وضعیت'}</div>
+                <div className="preview-foot">SHADOWCHAT · PROFILE</div>
+              </aside>
+            </form>
+          </div>
+        ) : active === 'home' ? (
+          <div className="content">
+            <section className="welcome">
+              <div><small>●　فضای شخصی تو</small><h1>خوش برگشتی، {profile.displayName} <em>✦</em></h1><p>اینجا مرکز ارتباطات و دنیای Shadow توست.</p></div>
+              <button className="primary" onClick={() => setActive('chat')}><Plus size={18} /> شروع گفت‌وگوی جدید</button>
+            </section>
+            <section className="hero">
+              <div className="hero-copy"><small>✦　دنیای تو، یک‌جا</small><h2>با هم، دنیای تازه‌ای<br />می‌سازیم.</h2><p>گفت‌وگو کن، کشف کن، داستان بساز و ایده‌هایت را زنده نگه دار.</p><button onClick={() => setActive('chat')}>رفتن به پیام‌ها　<ArrowUpLeft size={16} /></button></div>
+              <div className="planet">S</div><span className="caption">SHADOW UNIVERSE　 01 / 06</span>
+            </section>
+            <section className="stats">
+              <article><MessageCircle /><small>گفت‌وگوها</small><b>۱۲</b><span>فضای ارتباطی</span></article>
+              <article><Users /><small>گروه‌ها</small><b>۰۴</b><span>همراهان تو</span></article>
+              <article><Sparkles /><small>امتیاز Shadow</small><b>۲۵۰</b><span>موجودی آزمایشی</span></article>
+              <article><ShieldCheck /><small>وضعیت حساب</small><b className="green">دمو</b><span>نمایش آزمایشی</span></article>
+            </section>
+            <section className="columns">
+              <article className="panel"><div className="panelhead"><div><b>گفت‌وگوهای اخیر</b><small>آخرین ارتباطات تو</small></div><button onClick={() => setActive('chat')}>همه پیام‌ها ‹</button></div>
+                {chats.slice(0, 3).map((c, i) => <button className="chatrow" key={c[0]} onClick={() => { setSelected(i); setActive('chat'); }}><Avatar color={c[4]}>{c[3]}</Avatar><div><b>{c[0]}</b><small>{c[1]}</small></div><time>{c[2]}</time>{c[5] > 0 && <i>{c[5]}</i>}</button>)}
+              </article>
+              <article className="panel"><div className="panelhead"><div><b>دسترسی سریع</b><small>یک شروع سریع</small></div><MoreHorizontal /></div>
+                <div className="shortcuts">{tabs.slice(3).map(([id, name, I]) => <button key={id} onClick={() => setActive(id)}><I /><b>{name}</b><small>ورود به بخش</small></button>)}</div>
+              </article>
+            </section>
+            <footer>✦　ShadowChat فقط یک پیام‌رسان نیست؛ خانه‌ای برای دنیای Shadow است.</footer>
+          </div>
+        ) : active === 'chat' ? (
+          <div className="chatpage">
+            <aside className="chatlist"><h2>پیام‌ها</h2><p>گفت‌وگوهای تو</p><div className="searchbox"><Search size={16} /> جست‌وجو در پیام‌ها</div>
+              {chats.map((c, i) => <button className={'chatrow ' + (selected === i ? 'picked' : '')} key={c[0]} onClick={() => setSelected(i)}><Avatar color={c[4]}>{c[3]}</Avatar><div><b>{c[0]}</b><small>{c[1]}</small></div><time>{c[2]}</time></button>)}
+            </aside>
+            <section className="window"><div className="windowhead"><Avatar color={chats[selected][4]}>{chats[selected][3]}</Avatar><b>{chats[selected][0]}</b><span>● نمایشی</span><MoreHorizontal /></div>
+              <div className="empty"><MessageCircle size={38} /><b>گفت‌وگوی شما اینجاست</b><p>این نسخه فعلاً نمایشی است؛ پیام‌ها هنوز به سرور متصل نیستند.</p><small>SHADOWCHAT · PRIVATE SPACE</small></div>
+              <div className="compose"><Paperclip /><input value={message} onChange={e => setMessage(e.target.value)} placeholder="پیامت را بنویس..." /><Smile /><button onClick={() => setMessage('')}><Send /></button></div>
+            </section>
+          </div>
+        ) : (
+          <section className="placeholder"><div><Icon size={34} /></div><small>SHADOWCHAT MODULE</small><h1>{current[1]}</h1><p>این بخش در مرحلهٔ طراحی رابط کاربری است.</p><button className="primary" onClick={() => setActive('home')}>بازگشت به خانه　‹</button></section>
+        )}
+      </main>
+
+      <nav className="mobile-nav">
+        {tabs.map(([id, name, I]) => <button key={id} className={active === id ? 'on' : ''} onClick={() => setActive(id)}><I size={19} /><small>{name}</small></button>)}
+        <button className={active === 'profile' ? 'on' : ''} onClick={openProfile}><UserRound size={19} /><small>پروفایل</small></button>
+      </nav>
+    </div>
+  );
+}
