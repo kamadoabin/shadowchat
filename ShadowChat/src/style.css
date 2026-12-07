@@ -1,255 +1,1460 @@
-import React, { useEffect, useState } from 'react';
-import {
-  House, MessageCircle, Clapperboard, Sparkles, Radio, BookOpen,
-  Search, Bell, Plus, ChevronLeft, MoreHorizontal, Users, ShieldCheck,
-  ArrowUpLeft, CircleHelp, Settings, Compass, Send, Paperclip, Smile,
-  Camera, UserRound, Save, X, ImagePlus
-} from 'lucide-react';
 
-const tabs = [
-  ['home', 'خانه', House],
-  ['chat', 'چت', MessageCircle],
-  ['media', 'فیلم و سریال', Clapperboard],
-  ['ai', 'Abin AI', Sparkles],
-  ['sub', 'ShadowSub', Radio],
-  ['book', 'کتاب من', BookOpen]
-];
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 
-const chats = [
-  ['گروه نویسندگان سایه', 'فصل جدید رو بررسی کردید؟', '۱۲:۴۸', 'س', 'violet', 3],
-  ['ریچارد', 'بعداً درباره‌اش حرف می‌زنیم.', 'دیروز', 'ر', 'rose', 0],
-  ['نوزومی', 'همه‌چیز آماده است ✨', 'دیروز', 'ن', 'blue', 0],
-  ['کانال اخبار Shadow', 'خبرهای تازه منتشر شد.', 'سه‌شنبه', 'ش', 'gold', 0]
-];
-
-const defaultProfile = {
-  displayName: 'آبین',
-  username: 'abin_kentajuro',
-  bio: 'به دنیای Shadow خوش اومدی.',
-  status: 'در دسترس',
-  avatar: ''
-};
-
-function Avatar({ children, color = 'violet', src, className = '' }) {
-  return (
-    <div className={`avatar ${color} ${className}`}>
-      {src ? <img src={src} alt="عکس پروفایل" /> : children}
-    </div>
-  );
+:root {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  color: #f5f2ff;
+  background: #090812;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #090812;
+  --panel: #12111e;
+  --panel2: #181628;
+  --border: rgba(255,255,255,.075);
+  --muted: #9290a6;
+  --purple: #9670ff;
+  --purple-light: #b49aff;
+  --purple-dark: #6543d5;
+  --green: #63dca4;
 }
 
-export default function App() {
-  const [active, setActive] = useState('home');
-  const [selected, setSelected] = useState(0);
-  const [message, setMessage] = useState('');
-  const [profile, setProfile] = useState(defaultProfile);
-  const [draft, setDraft] = useState(defaultProfile);
-  const [saved, setSaved] = useState(false);
+* {
+  box-sizing: border-box;
+}
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('shadowchat_profile');
-      if (stored) {
-        const parsed = { ...defaultProfile, ...JSON.parse(stored) };
-        setProfile(parsed);
-        setDraft(parsed);
-      }
-    } catch {
-      // اگر دادهٔ ذخیره‌شده قابل خواندن نباشد، از پروفایل پیش‌فرض استفاده می‌شود.
-    }
-  }, []);
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(105,65,190,.12), transparent 40%),
+    var(--bg);
+}
 
-  const current = tabs.find(t => t[0] === active) || tabs[0];
-  const Icon = current[2];
+button, input, textarea {
+  font: inherit;
+}
 
-  function openProfile() {
-    setDraft(profile);
-    setSaved(false);
-    setActive('profile');
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
+.shell {
+  min-height: 100vh;
+  direction: rtl;
+  display: flex;
+  background: transparent;
+}
+
+.sidebar {
+  width: 265px;
+  min-width: 265px;
+  min-height: 100vh;
+  padding: 27px 19px 18px;
+  background: rgba(15,14,25,.96);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 0 7px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(145deg,#a78bff,#6139c9);
+  box-shadow: 0 5px 25px rgba(126,83,255,.28);
+}
+
+.brand b,
+.mobilebrand b {
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  direction: ltr;
+  display: block;
+}
+
+.brand b span,
+.mobilebrand b span {
+  color: var(--purple-light);
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.profile {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #191727;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: right;
+  margin-bottom: 27px;
+}
+
+.profile-open {
+  transition: .2s;
+}
+
+.profile-open:hover {
+  border-color: rgba(166,132,255,.5);
+  background: #201b32;
+}
+
+.profile > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile b {
+  display: block;
+  font-size: 13px;
+}
+
+.profile small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+  direction: ltr;
+  text-align: right;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 17px;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(140deg,#9b75ff,#5836bb);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar.rose {
+  background: linear-gradient(140deg,#ff8da8,#b83c70);
+}
+
+.avatar.blue {
+  background: linear-gradient(140deg,#75a9ff,#4055b8);
+}
+
+.avatar.gold {
+  background: linear-gradient(140deg,#eac36c,#a66c29);
+}
+
+.sidebar > label {
+  color: #77758c;
+  font-size: 11px;
+  margin: 0 9px 10px;
+}
+
+.nav {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #aaa7bb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  margin-bottom: 5px;
+  text-align: right;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.nav:hover {
+  background: rgba(255,255,255,.045);
+  color: white;
+}
+
+.nav.active {
+  color: white;
+  background: linear-gradient(90deg,rgba(132,92,255,.08),rgba(132,92,255,.2));
+  border-right: 3px solid var(--purple);
+}
+
+.nav.active svg {
+  color: var(--purple-light);
+}
+
+.nav i {
+  width: 7px;
+  height: 7px;
+  background: #a78bff;
+  border-radius: 50%;
+  margin-right: auto;
+}
+
+.help {
+  margin-top: auto;
+  padding: 17px;
+  background: linear-gradient(145deg,#211b37,#171525);
+  border: 1px solid rgba(164,132,255,.15);
+  border-radius: 15px;
+}
+
+.help > svg {
+  width: 22px;
+  color: var(--purple-light);
+  margin-bottom: 10px;
+}
+
+.help b {
+  display: block;
+  font-size: 12px;
+}
+
+.help p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 2;
+}
+
+.help button {
+  width: 100%;
+  border: 0;
+  background: rgba(155,119,255,.15);
+  color: #c9b9ff;
+  border-radius: 8px;
+  padding: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.sidefoot {
+  border: 0;
+  background: transparent;
+  color: #aaa7bb;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 17px 5px 0;
+  font-size: 11px;
+}
+
+.sidefoot span {
+  margin-right: auto;
+  color: #6d6a80;
+  font-size: 9px;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+header {
+  height: 78px;
+  padding: 0 37px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(12,11,21,.55);
+}
+
+.crumb {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.crumb b {
+  color: #eeeaff;
+  font-weight: 600;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.tools > button {
+  border: 0;
+  background: transparent;
+  color: #aaa6bd;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.tools > button svg {
+  width: 19px;
+}
+
+.tools .bell {
+  position: relative;
+}
+
+.tools .bell::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #a88aff;
+  border-radius: 50%;
+  top: 4px;
+  left: 4px;
+}
+
+.header-avatar {
+  padding: 0 !important;
+}
+
+.header-avatar .avatar {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  border-radius: 12px;
+}
+
+.mobilebrand,
+.mobile-nav {
+  display: none;
+}
+
+.content {
+  max-width: 1450px;
+  padding: 32px 38px;
+  margin: auto;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.welcome > div > small {
+  color: var(--purple-light);
+  font-size: 11px;
+}
+
+.welcome h1 {
+  font-size: 26px;
+  margin: 9px 0 5px;
+  font-weight: 800;
+}
+
+.welcome h1 em {
+  color: #a98aff;
+  font-style: normal;
+}
+
+.welcome p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.primary {
+  border: 0;
+  background: linear-gradient(120deg,#9874ff,#7049dc);
+  color: white;
+  border-radius: 11px;
+  padding: 12px 17px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 5px 20px rgba(119,78,230,.2);
+  transition: .2s;
+}
+
+.primary:hover {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+
+.hero {
+  min-height: 265px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 35px 38px;
+  background:
+    radial-gradient(circle at 75% 45%,rgba(151,111,255,.3),transparent 25%),
+    linear-gradient(115deg,#17132b,#292047 60%,#19132c);
+  border: 1px solid rgba(173,146,255,.16);
+  display: flex;
+  align-items: center;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 430px;
+}
+
+.hero-copy > small {
+  color: #c4b1ff;
+  font-size: 10px;
+}
+
+.hero-copy h2 {
+  font-size: 29px;
+  line-height: 1.7;
+  margin: 9px 0;
+}
+
+.hero-copy p {
+  color: #b5adc9;
+  font-size: 11px;
+  line-height: 2;
+  max-width: 350px;
+}
+
+.hero-copy button {
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08);
+  border-radius: 9px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+}
+
+.planet {
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 90px;
+  font-weight: 900;
+  color: rgba(255,255,255,.8);
+  background: radial-gradient(circle at 35% 30%,#c2aaff,#7955d2 40%,#312052 75%);
+  box-shadow: 0 0 65px rgba(142,99,255,.35), inset -20px -20px 40px rgba(0,0,0,.4);
+}
+
+.caption {
+  position: absolute;
+  bottom: 17px;
+  left: 23px;
+  color: #8d81aa;
+  font-size: 8px;
+  direction: ltr;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.stats article {
+  min-height: 135px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 17px;
+  background: var(--panel);
+  position: relative;
+}
+
+.stats article > svg {
+  width: 19px;
+  color: var(--purple-light);
+  position: absolute;
+  left: 17px;
+  top: 17px;
+}
+
+.stats article small,
+.stats article span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.stats article b {
+  display: block;
+  font-size: 25px;
+  margin: 10px 0 3px;
+}
+
+.stats article b.green {
+  color: var(--green);
+  font-size: 19px;
+  margin-top: 14px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 17px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 19px;
+  min-width: 0;
+}
+
+.panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.panelhead b {
+  display: block;
+  font-size: 13px;
+}
+
+.panelhead small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.panelhead > button {
+  border: 0;
+  background: transparent;
+  color: var(--purple-light);
+  font-size: 10px;
+}
+
+.panelhead > svg {
+  color: var(--muted);
+  width: 19px;
+}
+
+.chatrow {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.045);
+  background: transparent;
+  padding: 12px 4px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: right;
+  position: relative;
+  transition: .2s;
+}
+
+.chatrow:hover,
+.chatrow.picked {
+  background: rgba(151,115,255,.07);
+  border-radius: 10px;
+}
+
+.chatrow > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.chatrow b {
+  display: block;
+  font-size: 11px;
+}
+
+.chatrow small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chatrow time {
+  color: #77738b;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.chatrow > i {
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  background: #8060dc;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.shortcuts button {
+  min-height: 105px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #181625;
+  text-align: right;
+  transition: .2s;
+}
+
+.shortcuts button:hover {
+  border-color: rgba(165,132,255,.4);
+  background: #211b34;
+}
+
+.shortcuts svg {
+  color: var(--purple-light);
+  width: 20px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.shortcuts b,
+.shortcuts small {
+  display: block;
+}
+
+.shortcuts b {
+  font-size: 11px;
+}
+
+.shortcuts small {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+footer {
+  color: #77738a;
+  text-align: center;
+  font-size: 10px;
+  padding: 25px 0 5px;
+}
+
+/* Chat */
+
+.chatpage {
+  height: calc(100vh - 78px);
+  display: grid;
+  grid-template-columns: 320px minmax(0,1fr);
+}
+
+.chatlist {
+  padding: 24px 17px;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.chatlist h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.chatlist > p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 0 0 20px;
+}
+
+.searchbox {
+  height: 40px;
+  border: 1px solid var(--border);
+  background: #171522;
+  border-radius: 9px;
+  padding: 0 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  margin-bottom: 15px;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.windowhead {
+  height: 72px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.windowhead b {
+  font-size: 12px;
+}
+
+.windowhead span {
+  color: var(--green);
+  font-size: 9px;
+  margin-right: auto;
+}
+
+.windowhead > svg {
+  color: var(--muted);
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.empty > svg {
+  color: var(--purple-light);
+  margin-bottom: 17px;
+}
+
+.empty b {
+  font-size: 14px;
+}
+
+.empty p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+.empty small {
+  color: #625c79;
+  font-size: 8px;
+  direction: ltr;
+}
+
+.compose {
+  min-height: 70px;
+  margin: 0 20px 20px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #171522;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.compose input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 11px;
+}
+
+.compose input:focus {
+  outline: none;
+}
+
+.compose > svg {
+  width: 18px;
+}
+
+.compose button {
+  border: 0;
+  border-radius: 9px;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  background: var(--purple-dark);
+  color: white;
+}
+
+/* Other sections */
+
+.placeholder {
+  min-height: calc(100vh - 78px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.placeholder > div {
+  width: 75px;
+  height: 75px;
+  border-radius: 23px;
+  display: grid;
+  place-items: center;
+  color: var(--purple-light);
+  background: #211a37;
+  border: 1px solid rgba(166,132,255,.2);
+  margin-bottom: 20px;
+}
+
+.placeholder > small {
+  color: var(--purple-light);
+  font-size: 9px;
+  letter-spacing: 2px;
+  direction: ltr;
+}
+
+.placeholder h1 {
+  font-size: 26px;
+  margin: 12px 0 5px;
+}
+
+.placeholder p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 23px;
+}
+
+/* Profile */
+
+.profile-content {
+  max-width: 1250px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(260px,.8fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.profile-editor {
+  padding: 25px;
+}
+
+.profile-editor .panelhead {
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 23px;
+}
+
+.profile-editor .panelhead > svg {
+  color: var(--purple-light);
+  width: 21px;
+}
+
+.avatar-editor {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 4px 0 25px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar-editor > .avatar {
+  width: 78px;
+  height: 78px;
+  min-width: 78px;
+  border-radius: 22px;
+  font-size: 27px;
+}
+
+.avatar-editor > div:last-child {
+  min-width: 0;
+}
+
+.avatar-editor b {
+  display: block;
+  font-size: 12px;
+}
+
+.avatar-editor small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin: 5px 0 10px;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: rgba(151,113,255,.15);
+  color: #c6b4ff;
+  font-size: 10px;
+  cursor: pointer;
+  border: 1px solid rgba(151,113,255,.2);
+}
+
+.upload-button:hover {
+  background: rgba(151,113,255,.25);
+}
+
+.upload-button input {
+  display: none;
+}
+
+.field-label {
+  display: block;
+  color: #ded9ed;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.profile-input,
+.username-input {
+  width: 100%;
+  min-height: 45px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 10px;
+  background: #0e0d18;
+  color: #f5f2ff;
+  padding: 11px 13px;
+  font-size: 11px;
+  transition: .2s;
+}
+
+.profile-input:focus,
+.username-input:focus-within {
+  outline: none;
+  border-color: #8965eb;
+  box-shadow: 0 0 0 3px rgba(137,101,235,.1);
+}
+
+.profile-input::placeholder,
+.username-input input::placeholder {
+  color: #6f6b80;
+}
+
+.profile-bio {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 2;
+}
+
+.username-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.username-input span {
+  color: var(--purple-light);
+  font-size: 13px;
+  direction: ltr;
+}
+
+.username-input input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 11px;
+  direction: ltr;
+  text-align: left;
+}
+
+.field-hint {
+  display: block;
+  color: #77738a;
+  font-size: 9px;
+  margin-top: 7px;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.cancel-button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #1a1826;
+  color: #b5b0c5;
+  padding: 12px 15px;
+  font-size: 10px;
+}
+
+.cancel-button:hover {
+  background: #252132;
+}
+
+.saved-note {
+  color: var(--green);
+  font-size: 10px;
+}
+
+.profile-preview {
+  text-align: center;
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+}
+
+.profile-preview .panelhead {
+  text-align: right;
+}
+
+.profile-preview .panelhead > svg {
+  color: var(--purple-light);
+}
+
+.preview-avatar {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 13px;
+}
+
+.preview-avatar .avatar {
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  border-radius: 29px;
+  font-size: 34px;
+  box-shadow: 0 8px 30px rgba(122,83,224,.2);
+}
+
+.profile-preview h2 {
+  font-size: 18px;
+  margin: 9px 0 5px;
+}
+
+.preview-username {
+  color: var(--purple-light);
+  font-size: 11px;
+  direction: ltr;
+}
+
+.profile-preview > p {
+  color: #aaa5ba;
+  font-size: 11px;
+  line-height: 2;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(99,220,164,.16);
+  background: rgba(99,220,164,.07);
+  color: var(--green);
+  border-radius: 30px;
+  padding: 8px 13px;
+  font-size: 10px;
+}
+
+.status-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.preview-foot {
+  border-top: 1px solid var(--border);
+  padding-top: 17px;
+  margin-top: 25px;
+  color: #68637d;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  direction: ltr;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #393149;
+  border-radius: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 225px;
+    min-width: 225px;
+    padding-right: 13px;
+    padding-left: 13px;
   }
 
-  function updateDraft(key, value) {
-    setDraft(prev => ({ ...prev, [key]: value }));
-    setSaved(false);
+  .content {
+    padding: 27px 23px;
   }
 
-  function saveProfile(e) {
-    e.preventDefault();
-    const clean = {
-      ...draft,
-      displayName: draft.displayName.trim(),
-      username: draft.username.trim().replace(/^@/, '').replace(/\s/g, '')
-    };
-    if (!clean.displayName || !clean.username) return;
-    setProfile(clean);
-    localStorage.setItem('shadowchat_profile', JSON.stringify(clean));
-    setDraft(clean);
-    setSaved(true);
+  .planet {
+    left: 7%;
+    width: 145px;
+    height: 145px;
   }
 
-  function chooseAvatar(e) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) return;
-    if (file.size > 3 * 1024 * 1024) {
-      alert('حجم عکس باید کمتر از ۳ مگابایت باشد.');
-      e.target.value = '';
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => updateDraft('avatar', String(reader.result));
-    reader.readAsDataURL(file);
+  .stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  return (
-    <div className="shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="logo">S</div>
-          <div><b>SHADOW<span>CHAT</span></b><small>ارتباطی فراتر از پیام</small></div>
-        </div>
+  .profile-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
 
-        <button className="profile profile-open" onClick={openProfile}>
-          <Avatar src={profile.avatar}>{profile.displayName.slice(0, 1) || 'آ'}</Avatar>
-          <div><b>{profile.displayName}</b><small>@{profile.username}</small></div>
-          <MoreHorizontal size={18} />
-        </button>
+  .profile-preview {
+    position: static;
+  }
+}
 
-        <label>منوی اصلی</label>
-        {tabs.map(([id, name, I]) => (
-          <button key={id} onClick={() => setActive(id)} className={'nav ' + (active === id ? 'active' : '')}>
-            <I size={19} />{name}{id === 'chat' && <i />}
-          </button>
-        ))}
+@media (max-width: 720px) {
+  .shell {
+    display: block;
+    padding-bottom: 68px;
+  }
 
-        <label>بخش‌های بیشتر</label>
-        <button className="nav"><Compass size={19} />کاوش</button>
-        <button className="nav"><Users size={19} />گروه‌ها و کانال‌ها</button>
-        <button className="nav"><ShieldCheck size={19} />امنیت حساب</button>
+  .sidebar {
+    display: none;
+  }
 
-        <div className="help">
-          <CircleHelp /><b>به راهنمایی نیاز داری؟</b>
-          <p>راهنمای ShadowChat همیشه در دسترس است.</p>
-          <button>مشاهده راهنما <ChevronLeft size={15} /></button>
-        </div>
-        <button className="sidefoot" onClick={openProfile}><Settings size={15} /> تنظیمات پروفایل <span>نسخه ۱.۰</span></button>
-      </aside>
+  header {
+    height: 65px;
+    padding: 0 15px;
+  }
 
-      <main>
-        <header>
-          <div className="mobilebrand"><div className="logo">S</div><b>SHADOW<span>CHAT</span></b></div>
-          <div className="crumb">فضای کار　‹　<b>{active === 'profile' ? 'پروفایل من' : current[1]}</b></div>
-          <div className="tools">
-            <button><Search /></button>
-            <button className="bell"><Bell /></button>
-            <button className="header-avatar" onClick={openProfile} aria-label="پروفایل">
-              <Avatar src={profile.avatar}>{profile.displayName.slice(0, 1) || 'آ'}</Avatar>
-            </button>
-          </div>
-        </header>
+  .mobilebrand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
 
-        {active === 'profile' ? (
-          <div className="content profile-content">
-            <section className="welcome">
-              <div><small>●　حساب شخصی تو</small><h1>تنظیم پروفایل <em>✦</em></h1><p>اطلاعاتی که دیگران در پروفایل تو می‌بینند.</p></div>
-              <button className="primary" onClick={() => setActive('home')}><X size={17} /> بستن</button>
-            </section>
+  .mobilebrand .logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 19px;
+  }
 
-            <form className="profile-layout" onSubmit={saveProfile}>
-              <section className="panel profile-editor">
-                <div className="panelhead"><div><b>اطلاعات پروفایل</b><small>هر زمان خواستی می‌توانی تغییرشان بدهی</small></div><UserRound /></div>
+  .mobilebrand b {
+    font-size: 12px;
+  }
 
-                <div className="avatar-editor">
-                  <Avatar src={draft.avatar}>{draft.displayName.slice(0, 1) || 'آ'}</Avatar>
-                  <div><b>عکس پروفایل</b><small>تصویر دلخواهت را انتخاب کن (حداکثر ۳ مگابایت)</small>
-                    <label className="upload-button"><Camera size={16} /> انتخاب عکس
-                      <input type="file" accept="image/*" onChange={chooseAvatar} />
-                    </label>
-                  </div>
-                </div>
+  .crumb {
+    display: none;
+  }
 
-                <label className="field-label">نام نمایشی</label>
-                <input className="profile-input" value={draft.displayName} maxLength={40}
-                  onChange={e => updateDraft('displayName', e.target.value)} placeholder="مثلاً آبین" required />
+  .tools {
+    gap: 7px;
+  }
 
-                <label className="field-label">نام کاربری</label>
-                <div className="username-input"><span>@</span><input value={draft.username}
-                  onChange={e => updateDraft('username', e.target.value.replace(/[^a-zA-Z0-9_.]/g, ''))}
-                  maxLength={24} placeholder="username" required /></div>
-                <small className="field-hint">فقط حروف انگلیسی، عدد، نقطه و زیرخط مجاز است.</small>
+  .tools > button {
+    padding: 4px;
+  }
 
-                <label className="field-label">بیوگرافی</label>
-                <textarea className="profile-input profile-bio" value={draft.bio} maxLength={160}
-                  onChange={e => updateDraft('bio', e.target.value)} placeholder="کمی دربارهٔ خودت بنویس..." />
-                <small className="field-hint">{draft.bio.length}/۱۶۰ کاراکتر</small>
+  .tools .header-avatar .avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
 
-                <label className="field-label">وضعیت</label>
-                <input className="profile-input" value={draft.status} maxLength={40}
-                  onChange={e => updateDraft('status', e.target.value)} placeholder="مثلاً در دسترس" />
+  .content {
+    padding: 23px 15px;
+  }
 
-                <div className="profile-actions">
-                  <button className="primary" type="submit"><Save size={17} /> ذخیره تغییرات</button>
-                  <button className="cancel-button" type="button" onClick={() => setDraft(profile)}>لغو تغییرات</button>
-                  {saved && <span className="saved-note">تغییرات ذخیره شد ✓</span>}
-                </div>
-              </section>
+  .welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
 
-              <aside className="panel profile-preview">
-                <div className="panelhead"><div><b>پیش‌نمایش پروفایل</b><small>نمایی از اطلاعات فعلی</small></div><ImagePlus /></div>
-                <div className="preview-avatar"><Avatar src={draft.avatar}>{draft.displayName.slice(0, 1) || 'آ'}</Avatar></div>
-                <h2>{draft.displayName || 'نام نمایشی'}</h2>
-                <div className="preview-username">@{draft.username || 'username'}</div>
-                <p>{draft.bio || 'هنوز بیوگرافی‌ای نوشته نشده است.'}</p>
-                <div className="status-chip"><i />{draft.status || 'بدون وضعیت'}</div>
-                <div className="preview-foot">SHADOWCHAT · PROFILE</div>
-              </aside>
-            </form>
-          </div>
-        ) : active === 'home' ? (
-          <div className="content">
-            <section className="welcome">
-              <div><small>●　فضای شخصی تو</small><h1>خوش برگشتی، {profile.displayName} <em>✦</em></h1><p>اینجا مرکز ارتباطات و دنیای Shadow توست.</p></div>
-              <button className="primary" onClick={() => setActive('chat')}><Plus size={18} /> شروع گفت‌وگوی جدید</button>
-            </section>
-            <section className="hero">
-              <div className="hero-copy"><small>✦　دنیای تو، یک‌جا</small><h2>با هم، دنیای تازه‌ای<br />می‌سازیم.</h2><p>گفت‌وگو کن، کشف کن، داستان بساز و ایده‌هایت را زنده نگه دار.</p><button onClick={() => setActive('chat')}>رفتن به پیام‌ها　<ArrowUpLeft size={16} /></button></div>
-              <div className="planet">S</div><span className="caption">SHADOW UNIVERSE　 01 / 06</span>
-            </section>
-            <section className="stats">
-              <article><MessageCircle /><small>گفت‌وگوها</small><b>۱۲</b><span>فضای ارتباطی</span></article>
-              <article><Users /><small>گروه‌ها</small><b>۰۴</b><span>همراهان تو</span></article>
-              <article><Sparkles /><small>امتیاز Shadow</small><b>۲۵۰</b><span>موجودی آزمایشی</span></article>
-              <article><ShieldCheck /><small>وضعیت حساب</small><b className="green">دمو</b><span>نمایش آزمایشی</span></article>
-            </section>
-            <section className="columns">
-              <article className="panel"><div className="panelhead"><div><b>گفت‌وگوهای اخیر</b><small>آخرین ارتباطات تو</small></div><button onClick={() => setActive('chat')}>همه پیام‌ها ‹</button></div>
-                {chats.slice(0, 3).map((c, i) => <button className="chatrow" key={c[0]} onClick={() => { setSelected(i); setActive('chat'); }}><Avatar color={c[4]}>{c[3]}</Avatar><div><b>{c[0]}</b><small>{c[1]}</small></div><time>{c[2]}</time>{c[5] > 0 && <i>{c[5]}</i>}</button>)}
-              </article>
-              <article className="panel"><div className="panelhead"><div><b>دسترسی سریع</b><small>یک شروع سریع</small></div><MoreHorizontal /></div>
-                <div className="shortcuts">{tabs.slice(3).map(([id, name, I]) => <button key={id} onClick={() => setActive(id)}><I /><b>{name}</b><small>ورود به بخش</small></button>)}</div>
-              </article>
-            </section>
-            <footer>✦　ShadowChat فقط یک پیام‌رسان نیست؛ خانه‌ای برای دنیای Shadow است.</footer>
-          </div>
-        ) : active === 'chat' ? (
-          <div className="chatpage">
-            <aside className="chatlist"><h2>پیام‌ها</h2><p>گفت‌وگوهای تو</p><div className="searchbox"><Search size={16} /> جست‌وجو در پیام‌ها</div>
-              {chats.map((c, i) => <button className={'chatrow ' + (selected === i ? 'picked' : '')} key={c[0]} onClick={() => setSelected(i)}><Avatar color={c[4]}>{c[3]}</Avatar><div><b>{c[0]}</b><small>{c[1]}</small></div><time>{c[2]}</time></button>)}
-            </aside>
-            <section className="window"><div className="windowhead"><Avatar color={chats[selected][4]}>{chats[selected][3]}</Avatar><b>{chats[selected][0]}</b><span>● نمایشی</span><MoreHorizontal /></div>
-              <div className="empty"><MessageCircle size={38} /><b>گفت‌وگوی شما اینجاست</b><p>این نسخه فعلاً نمایشی است؛ پیام‌ها هنوز به سرور متصل نیستند.</p><small>SHADOWCHAT · PRIVATE SPACE</small></div>
-              <div className="compose"><Paperclip /><input value={message} onChange={e => setMessage(e.target.value)} placeholder="پیامت را بنویس..." /><Smile /><button onClick={() => setMessage('')}><Send /></button></div>
-            </section>
-          </div>
-        ) : (
-          <section className="placeholder"><div><Icon size={34} /></div><small>SHADOWCHAT MODULE</small><h1>{current[1]}</h1><p>این بخش در مرحلهٔ طراحی رابط کاربری است.</p><button className="primary" onClick={() => setActive('home')}>بازگشت به خانه　‹</button></section>
-        )}
-      </main>
+  .welcome h1 {
+    font-size: 21px;
+  }
 
-      <nav className="mobile-nav">
-        {tabs.map(([id, name, I]) => <button key={id} className={active === id ? 'on' : ''} onClick={() => setActive(id)}><I size={19} /><small>{name}</small></button>)}
-        <button className={active === 'profile' ? 'on' : ''} onClick={openProfile}><UserRound size={19} /><small>پروفایل</small></button>
-      </nav>
-    </div>
-  );
+  .welcome p {
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 245px;
+    padding: 24px 20px;
+  }
+
+  .hero-copy {
+    max-width: 75%;
+  }
+
+  .hero-copy h2 {
+    font-size: 23px;
+  }
+
+  .hero-copy p {
+    font-size: 10px;
+  }
+
+  .planet {
+    width: 95px;
+    height: 95px;
+    left: -12px;
+    font-size: 48px;
+    opacity: .7;
+  }
+
+  .caption {
+    font-size: 7px;
+  }
+
+  .stats {
+    gap: 9px;
+    margin: 15px 0;
+  }
+
+  .stats article {
+    min-height: 115px;
+    padding: 13px;
+  }
+
+  .stats article > svg {
+    left: 12px;
+    top: 13px;
+    width: 17px;
+  }
+
+  .stats article b {
+    font-size: 21px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .shortcuts button {
+    min-height: 95px;
+  }
+
+  .chatpage {
+    height: calc(100dvh - 133px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chatlist {
+    border-left: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+    max-height: 44%;
+  }
+
+  .chatlist h2 {
+    font-size: 17px;
+  }
+
+  .chatlist > p {
+    margin-bottom: 12px;
+  }
+
+  .chatlist .chatrow {
+    padding: 9px 3px;
+  }
+
+  .chatlist .chatrow .avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .window {
+    flex: 1;
+    min-height: 230px;
+  }
+
+  .windowhead {
+    height: 57px;
+    padding: 0 13px;
+  }
+
+  .empty {
+    padding: 10px;
+  }
+
+  .empty p {
+    max-width: 280px;
+  }
+
+  .compose {
+    margin: 0 10px 10px;
+    min-height: 58px;
+  }
+
+  .profile-content {
+    padding: 20px 13px;
+  }
+
+  .profile-editor {
+    padding: 16px;
+  }
+
+  .avatar-editor > .avatar {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+  }
+
+  .profile-actions {
+    align-items: stretch;
+  }
+
+  .profile-actions .primary,
+  .profile-actions .cancel-button {
+    flex: 1;
+  }
+
+  .saved-note {
+    width: 100%;
+    text-align: center;
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: 66px;
+    padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
+    background: rgba(16,14,27,.97);
+    border-top: 1px solid var(--border);
+    justify-content: space-around;
+    align-items: center;
+    backdrop-filter: blur(15px);
+  }
+
+  .mobile-nav button {
+    flex: 1;
+    height: 52px;
+    border: 0;
+    background: transparent;
+    color: #858197;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .mobile-nav button.on {
+    color: var(--purple-light);
+  }
+
+  .mobile-nav button small {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .placeholder {
+    min-height: calc(100dvh - 133px);
+  }
+
+  footer {
+    line-height: 2;
+  }
+}
+
+@media (max-width: 390px) {
+  .mobile-nav button small {
+    font-size: 7px;
+  }
+
+  .mobile-nav button svg {
+    width: 17px;
+  }
+
+  .hero-copy {
+    max-width: 82%;
+  }
+
+  .planet {
+    opacity: .4;
+  }
+
+  .welcome h1 {
+    font-size: 19px;
+  }
 }
