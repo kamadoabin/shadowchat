@@ -2083,3 +2083,55 @@ footer {
     padding: 10px;
   }
 }
+
+/* ===== ShadowChat White Border & Glow Fix ===== */
+
+.settings-content {
+  color-scheme: dark;
+}
+
+.settings-content button {
+  font-family: inherit;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 transparent !important;
+  box-shadow: none;
+}
+
+.settings-content button:focus {
+  outline: none;
+}
+
+.settings-content button:focus-visible {
+  outline: 2px solid #9562c4;
+  outline-offset: 3px;
+}
+
+.settings-content button,
+.settings-content button * {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 transparent !important;
+}
+
+.settings-content .setting-row,
+.settings-content .settings-profile-card,
+.settings-content .settings-account-card,
+.settings-content .back-button,
+.settings-content .account-action {
+  border-color: #382b49;
+}
+
+.settings-content .setting-row:hover,
+.settings-content .settings-profile-card:hover,
+.settings-content .settings-account-card:hover {
+  border-color: #9562c4;
+}
+
+.settings-content h1,
+.settings-content h2,
+.settings-content h3,
+.settings-content b,
+.settings-content small,
+.settings-content p {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 transparent !important;
+}
